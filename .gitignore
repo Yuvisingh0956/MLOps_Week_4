@@ -3,3 +3,8 @@
 	new:                models/model.pkl
 /models
 __pycache__/
+# DVC artifacts
+	new:                data/iris.csv
+data/
+/models
+__pycache__/

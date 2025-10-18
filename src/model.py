@@ -20,6 +20,6 @@ def train_and_save_model(data_path="data/iris.csv", model_path="models/model.pkl
     # Simple evaluation for staging purposes
     score = model.score(X_test, y_test)
     print(f"Test Score: {score:.4f}")
-    
+
 if __name__ == "__main__":
     train_and_save_model()
