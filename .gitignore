@@ -1,0 +1,5 @@
+# DVC artifacts
+	new:                data/iris.csv
+	new:                models/model.pkl
+/models
+__pycache__/
