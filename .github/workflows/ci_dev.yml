@@ -1,0 +1,27 @@
+name: CI (DEV Branch)
+on:
+  push:
+    branches: [ dev ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.9'
+        cache: 'pip'
+    - name: Install dependencies
+      run: |
+        pip install dvc[s3] scikit-learn pandas pytest cml
+    - name: DVC Pull (Fetch Data/Model)
+      env:
+        # Use your actual DVC remote credentials here if needed
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      run: |
+        dvc pull
+    - name: Run Pytests
+      run: |
+        pytest tests/
